@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repair-order-qc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-repair-order-qc-hero-en-light.webp" width="100%" alt="dsh-repair-order-qc banner: the left column carries the plugin name and two value lines; on the right a repair settlement sheet whose four header cells read 360 + 200 − 0 = 560 and whose detail line reads 2 × 180 = 360, while RO-001 flags the empty customer-report and work-done cells and RO-003 flags the 360 detail total against the 560 settlement total; the report readout is 2 issues, skipped 0, error 0 · warn 2 · info 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-light.webp" width="100%" alt="dsh-repair-order-qc banner: the left column carries the plugin name and two value lines; on the right a repair settlement sheet whose four header cells read 360 + 200 − 0 = 560 and whose detail line reads 2 × 180 = 360, while RO-001 flags the empty customer-report and work-done cells and RO-003 flags the 360 detail total against the 560 settlement total; the report readout is 2 issues, skipped 0, error 0 · warn 2 · info 0">
 </picture>
 
 # dsh-repair-order-qc
@@ -47,8 +47,8 @@ It reads a file and returns a list: no network, no model call, no disk writes, s
 Whether a repair was necessary, whether a charge is reasonable, whether a part is genuine — it does not judge any of that, because that needs the vehicle's actual condition, the technical standards and the repair contract.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repair-order-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-repair-order-qc-flow-v5-light.svg" width="100%" alt="dsh-repair-order-qc structure: parseMaterial() normalises the material into canonical fields; the rule pack requires every excerpt to be at least 8 characters at load and caps severity by basis kind (direct may reach error, derived-from-principle is capped at warn, institutional-configuration at info), while a citation gate re-traces each excerpt verbatim, and all seven rules ship as warn; the settlement proof checks the four header cells and the single detail row, RO-001 and RO-003 fire while the other five run clean, and issues[] (2) with skipped[] (0) are projected by buildView() into markdown / reportJson; the verdict stays with the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-flow-v5-light.svg" width="100%" alt="dsh-repair-order-qc structure: parseMaterial() normalises the material into canonical fields; the rule pack requires every excerpt to be at least 8 characters at load and caps severity by basis kind (direct may reach error, derived-from-principle is capped at warn, institutional-configuration at info), while a citation gate re-traces each excerpt verbatim, and all seven rules ship as warn; the settlement proof checks the four header cells and the single detail row, RO-001 and RO-003 fire while the other five run clean, and issues[] (2) with skipped[] (0) are projected by buildView() into markdown / reportJson; the verdict stays with the reviewer">
 </picture>
 
 ## Three-step setup
@@ -123,7 +123,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ### Examples
 
-![dsh-repair-order-qc: real terminal run](docs/assets/dsh-repair-order-qc-demo.gif)
+![dsh-repair-order-qc: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

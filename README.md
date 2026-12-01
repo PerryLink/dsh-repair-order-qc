@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repair-order-qc-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-repair-order-qc-hero-zh-light.webp" width="100%" alt="dsh-repair-order-qc 配图：左列是插件名与两条价值句；右侧是一张维修结算单，表头四格 360 + 200 − 0 = 560 与明细行 2 × 180 = 360 通过，RO-001 报客户反映与施工内容为空、RO-003 报明细合计 360 与结算总额 560 相差 200，报告读数为 2 条差异、skipped 0、error 0 · warn 2 · info 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-zh-light.webp" width="100%" alt="dsh-repair-order-qc 配图：左列是插件名与两条价值句；右侧是一张维修结算单，表头四格 360 + 200 − 0 = 560 与明细行 2 × 180 = 360 通过，RO-001 报客户反映与施工内容为空、RO-003 报明细合计 360 与结算总额 560 相差 200，报告读数为 2 条差异、skipped 0、error 0 · warn 2 · info 0">
 </picture>
 
 # dsh-repair-order-qc
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-repair-order-qc
 
 ## 它是什么
 
-![dsh-repair-order-qc 真实终端运行](docs/assets/dsh-repair-order-qc-demo.gif)
+![dsh-repair-order-qc 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -51,8 +51,8 @@ dsh plugin --profile <name> add dsh-repair-order-qc
 维修是否必要、收费是否合理、配件是否原厂，它不判断——那需要车辆的实际状况、技术标准与维修合同。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repair-order-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-repair-order-qc-flow-v5-light.svg" width="100%" alt="dsh-repair-order-qc 结构图：材料经 parseMaterial() 归一为规范字段；规则库载入时要求每条摘录不少于 8 个字符，并按依据类型封顶严重级（direct 可到 error、derived-from-principle 封顶 warn、institutional-configuration 封顶 info），引文门禁再把摘录逐段回溯到取证文件，本规则库 7 条全部为 warn；结算演算台核对表头四格与 1 个明细行，RO-001 与 RO-003 命中、其余 5 条执行无差异，issues[] 2 条与 skipped[] 0 条经 buildView() 投影为 markdown / reportJson，结论留给审核人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-flow-v5-light.svg" width="100%" alt="dsh-repair-order-qc 结构图：材料经 parseMaterial() 归一为规范字段；规则库载入时要求每条摘录不少于 8 个字符，并按依据类型封顶严重级（direct 可到 error、derived-from-principle 封顶 warn、institutional-configuration 封顶 info），引文门禁再把摘录逐段回溯到取证文件，本规则库 7 条全部为 warn；结算演算台核对表头四格与 1 个明细行，RO-001 与 RO-003 命中、其余 5 条执行无差异，issues[] 2 条与 skipped[] 0 条经 buildView() 投影为 markdown / reportJson，结论留给审核人">
 </picture>
 
 ## 三步上手

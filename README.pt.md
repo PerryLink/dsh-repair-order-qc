@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repair-order-qc-hero-en-dark.webp">
-  <img src="docs/assets/dsh-repair-order-qc-hero-en-light.webp" width="100%" alt="Banner do dsh-repair-order-qc: a coluna esquerda traz o nome do plugin e duas linhas de valor; à direita, uma folha de liquidação de reparo cujas quatro células de cabeçalho dão 360 + 200 − 0 = 560 e cuja linha de detalhe dá 2 × 180 = 360, enquanto RO-001 aponta as células vazias de manifestação do cliente e serviço executado e RO-003 aponta o total de detalhe 360 contra o total de liquidação 560; a leitura do relatório é 2 ocorrências, skipped 0, error 0 · warn 2 · info 0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-light.webp" width="100%" alt="Banner do dsh-repair-order-qc: a coluna esquerda traz o nome do plugin e duas linhas de valor; à direita, uma folha de liquidação de reparo cujas quatro células de cabeçalho dão 360 + 200 − 0 = 560 e cuja linha de detalhe dá 2 × 180 = 360, enquanto RO-001 aponta as células vazias de manifestação do cliente e serviço executado e RO-003 aponta o total de detalhe 360 contra o total de liquidação 560; a leitura do relatório é 2 ocorrências, skipped 0, error 0 · warn 2 · info 0">
 </picture>
 
 # dsh-repair-order-qc
@@ -45,11 +45,11 @@ Ele lê um arquivo e devolve uma lista: sem rede, sem chamada de modelo, sem gra
 Se a reparação era necessária, se a cobrança é razoável, se a peça é original — ele não julga nada disso: isso exige o estado real do veículo, as normas técnicas e o contrato de reparo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-repair-order-qc-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-repair-order-qc-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-repair-order-qc: parseMaterial() normaliza o material em campos canônicos; o pacote de regras exige no carregamento trechos de pelo menos 8 caracteres e limita a gravidade pelo tipo de fundamento (direct pode chegar a error, derived-from-principle fica limitado a warn, institutional-configuration a info), enquanto um portão de citações rastreia cada trecho literalmente, e as sete regras saem como warn; a prova de liquidação confere as quatro células de cabeçalho e a única linha de detalhe, RO-001 e RO-003 disparam e as outras cinco rodam sem diferenças, e issues[] (2) com skipped[] (0) são projetados por buildView() em markdown / reportJson; a conclusão fica com quem revisa">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-repair-order-qc: parseMaterial() normaliza o material em campos canônicos; o pacote de regras exige no carregamento trechos de pelo menos 8 caracteres e limita a gravidade pelo tipo de fundamento (direct pode chegar a error, derived-from-principle fica limitado a warn, institutional-configuration a info), enquanto um portão de citações rastreia cada trecho literalmente, e as sete regras saem como warn; a prova de liquidação confere as quatro células de cabeçalho e a única linha de detalhe, RO-001 e RO-003 disparam e as outras cinco rodam sem diferenças, e issues[] (2) com skipped[] (0) são projetados por buildView() em markdown / reportJson; a conclusão fica com quem revisa">
 </picture>
 
-![dsh-repair-order-qc: execução real de terminal](docs/assets/dsh-repair-order-qc-demo.gif)
+![dsh-repair-order-qc: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 
