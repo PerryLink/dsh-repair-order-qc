@@ -11,7 +11,7 @@
 
 Un verificador de DeepSeek Harness para recepción de taller y liquidación: el paquete de reglas es dato, cada una de sus siete reglas lleva su cita, y solo enumera diferencias — nunca dictamina.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

@@ -7,13 +7,13 @@
 
 # dsh-repair-order-qc
 
-Current version `0.2.14`.
+Current version `0.2.15`.
 
 **Check one motor-vehicle repair work order and get back a line-by-line list of which row, which column, and what differs.**
 
 A DeepSeek Harness checker for repair front desks and settlement staff: the rule pack is data, each of its seven rules carries its citation, and it lists differences only — it never rules.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
