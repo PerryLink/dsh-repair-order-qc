@@ -7,13 +7,13 @@
 
 # dsh-repair-order-qc
 
-当前版本 `0.2.15`。
+当前版本 `0.2.16`。
 
 **核对一份机动车维修工单，逐条列出哪一行、哪一栏、差什么。**
 
 面向维修接待与结算员的 DeepSeek Harness 检查器：规则库与代码分离，7 条规则各带条款出处，只列差异，不下结论。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
