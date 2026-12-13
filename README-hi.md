@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-light.webp" width="100%" alt="dsh-repair-order-qc बैनर: बाएँ स्तंभ में प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर मरम्मत निपटान की शीट, जिसकी चार हेडर कोशिकाएँ 360 + 200 − 0 = 560 देती हैं और विवरण पंक्ति 2 × 180 = 360 देती है, जबकि RO-001 खाली ग्राहक-शिकायत और किए गए कार्य की कोशिकाएँ चिह्नित करता है और RO-003 विवरण योग 360 को निपटान योग 560 के सामने चिह्नित करता है; रिपोर्ट पाठ 2 issues, skipped 0, error 0 · warn 2 · info 0 है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-repair-order-qc का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में repair_order_qc कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और मरम्मत-निपटान जाँच रिपोर्ट (कुल: 0 त्रुटि · 2 चेतावनी · 0 संदर्भ; RO-001 पंक्ति 1 में customerConcern और workDone दोनों खाली हैं; RO-003 में «amount» का योग 360 बनाम «total» 560, 200 का अंतर)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>repair_order_qc</code> टूल-परिणाम का Web UI रेंडर — इनपुट में नमूना मरम्मत-ऑर्डर का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (कुल: 0 त्रुटि · 2 चेतावनी · 0 संदर्भ; RO-001: पंक्ति 1 में customerConcern और workDone दोनों खाली; RO-003: «amount» का योग 360 बनाम «total» 560, 200 का अंतर, मोटर-वाहन मरम्मत विनियम के अनुच्छेद 26/33 के साथ; 0 जाँचें छोड़ी गईं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-repair-order-qc
+
+वर्तमान संस्करण `0.2.21`।
 
 **एक मोटर वाहन मरम्मत कार्य-आदेश की जाँच करें और पंक्ति-दर-पंक्ति सूची पाएँ: कौन-सी पंक्ति, कौन-सा कॉलम और क्या अंतर है।**
 
@@ -383,6 +384,8 @@ node samples/quickstart/run.mjs   # पहले बिल्ड आवश्य
 | `tests/` | vitest; प्रत्येक नियम के लिए अनुपालक/उल्लंघक फ़िक्सचर जोड़ी |
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `repair`, `order`
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); इस बैच के spec / fixture / facts / एसेर्शन `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/` में संग्रहीत हैं)। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से कार्यक्रमपूर्वक बनती हैं — hero बैनर Pillow से और संरचना-चित्र हाथ से लिखे SVG से — और कभी भी दोबारा बनाई जा सकती हैं; पुराने `dsh-repair-order-qc-flow*.svg`, टर्मिनल स्क्रीनशॉट और डेमो GIF मौजूदा लिंक के लिए `docs/assets/` में रखे गए हैं, जबकि README केवल नए hero (चार फ़ाइलें, zh/en × हल्का/गहरा) और flow-v5 चित्र (हल्का और गहरा) का संदर्भ देते हैं।
 

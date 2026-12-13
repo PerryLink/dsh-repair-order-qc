@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-light.webp" width="100%" alt="Banner de dsh-repair-order-qc: la columna izquierda lleva el nombre del plugin y dos líneas de valor; a la derecha, una hoja de liquidación de reparación cuyas cuatro celdas de cabecera dan 360 + 200 − 0 = 560 y cuya línea de detalle da 2 × 180 = 360, mientras RO-001 señala las celdas vacías de manifestación del cliente y trabajo realizado y RO-003 señala el total de detalle 360 frente al total de liquidación 560; la lectura del informe es 2 incidencias, skipped 0, error 0 · warn 2 · info 0">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-repair-order-qc: la llamada repair_order_qc expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de comprobación de la liquidación de reparación (totales: 0 errores · 2 avisos · 0 referencias; RO-001 fila 1 tiene customerConcern y workDone vacíos; RO-003: la suma de «amount» es 360 frente a «total» 560, diferencia 200)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>repair_order_qc</code> — la ruta absoluta de la orden de reparación de muestra como entrada y el informe Markdown real de la herramienta como salida (totales: 0 errores · 2 avisos · 0 referencias; RO-001: la fila 1 tiene customerConcern y workDone vacíos; RO-003: la suma de «amount» es 360 frente a «total» 560, diferencia 200, citado a los artículos 26/33 del reglamento de reparación de vehículos; 0 comprobaciones omitidas). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-repair-order-qc
+
+Versión actual `0.2.21`.
 
 **Compruebe una orden de reparación de vehículos y reciba una lista fila por fila: qué fila, qué columna y qué difiere.**
 
@@ -383,6 +384,8 @@ Estructura de directorios:
 | `tests/` | vitest; un par de fixtures conforme/infractor por regla |
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `repair`, `order`
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); los spec / fixtures / facts / aserciones de este lote están archivados en `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/`). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Las imágenes del README las genera por programa [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) —el banner hero con Pillow y el diagrama de estructura como SVG escrito a mano— y se pueden regenerar en cualquier momento; los antiguos `dsh-repair-order-qc-flow*.svg`, la captura de terminal y el GIF de demostración se conservan en `docs/assets/` para los enlaces existentes, mientras que los README solo referencian el nuevo hero (cuatro archivos, zh/en × claro/oscuro) y el diagrama flow-v5 (claro y oscuro).
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-repair-order-qc",
-  "version": "0.2.20",
+  "version": "0.2.21",
   "description": "维修工单结算核对（按项目金额、配件工时合计与结算总额核对算术自洽，仅提示差异，不作出定性结论）",
   "type": "module",
   "main": "lib/index.mjs",
@@ -27,6 +27,7 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "docs/assets/quickstart.png",
+    "docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png",
     "samples",
     "TROUBLESHOOTING.md"
   ],

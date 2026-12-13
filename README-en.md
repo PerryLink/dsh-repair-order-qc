@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-en-light.webp" width="100%" alt="dsh-repair-order-qc banner: the left column carries the plugin name and two value lines; on the right a repair settlement sheet whose four header cells read 360 + 200 − 0 = 560 and whose detail line reads 2 × 180 = 360, while RO-001 flags the empty customer-report and work-done cells and RO-003 flags the 360 detail total against the 560 settlement total; the report readout is 2 issues, skipped 0, error 0 · warn 2 · info 0">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-repair-order-qc real tool-result card: the repair_order_qc call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real repair-settlement check report (totals: 0 errors · 2 warnings · 0 references; RO-001 row 1 has both customerConcern and workDone empty; RO-003 line amounts total 360 against total 560, a 200 difference)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>repair_order_qc</code> tool result — the absolute path of the sample repair order as input and the tool's genuine Markdown check report as output (totals: 0 errors · 2 warnings · 0 references; RO-001: row 1 has both customerConcern and workDone empty; RO-003: the line amounts total 360 against total 560, a 200 difference, cited to articles 26/33 of the motor-vehicle repair regulation; 0 checks skipped). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-repair-order-qc
 
-Current version `0.2.19`.
+Current version `0.2.21`.
 
 **Check one motor-vehicle repair work order and get back a line-by-line list of which row, which column, and what differs.**
 
@@ -385,6 +384,8 @@ Directory layout:
 | `tests/` | vitest; a compliant/violating fixture pair per rule |
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `repair`, `order`
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); this batch's specs / fixtures / facts / assertions are archived under `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/`). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — the hero banner with Pillow, the structure diagram as hand-written SVG — and can be regenerated at any time; the older `dsh-repair-order-qc-flow*.svg`, the terminal screenshot and the demo GIF stay in `docs/assets/` for existing links, while the READMEs reference only the new hero (four files, zh/en × light/dark) and the flow-v5 diagram (light and dark).
 

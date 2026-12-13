@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-hero-zh-light.webp" width="100%" alt="dsh-repair-order-qc 配图：左列是插件名与两条价值句；右侧是一张维修结算单，表头四格 360 + 200 − 0 = 560 与明细行 2 × 180 = 360 通过，RO-001 报客户反映与施工内容为空、RO-003 报明细合计 360 与结算总额 560 相差 200，报告读数为 2 条差异、skipped 0、error 0 · warn 2 · info 0">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png" width="100%" alt="dsh-repair-order-qc 真实工具结果卡片：DeepSeek Harness Web UI 中 repair_order_qc 工具调用展开后的输入参数与工具真实返回的维修结算核对报告（统计：错误 0 · 提示 2 · 参考 0；RO-001 第 1 行「客户反映」与「施工内容」都为空；RO-003 明细「amount」合计 360 与「total」560 相差 200）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>repair_order_qc</code> 工具结果的真实渲染——输入是样例维修工单的绝对路径，输出是工具真实返回的 Markdown 核对报告（统计：错误 0 · 提示 2 · 参考 0；RO-001：第 1 行「客户反映」与「施工内容」都为空；RO-003：明细「amount」合计 360 与「total」560 相差 200，依据《机动车维修管理规定》第二十六/三十三条；0 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-repair-order-qc
 
-当前版本 `0.2.19`。
+当前版本 `0.2.21`。
 
 **核对一份机动车维修工单，逐条列出哪一行、哪一栏、差什么。**
 
@@ -385,6 +384,8 @@ node samples/quickstart/run.mjs   # 需要先 build
 | `tests/` | vitest；每条规则一对合规/违规夹具 |
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `repair`, `order`
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)，本批 spec / fixture / facts / 断言归档在 `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/`）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow 画、结构图用手写 SVG 画——可重复执行；旧的 `dsh-repair-order-qc-flow*.svg`、终端截图与演示 GIF 保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero（`zh`/`en` × 深浅四版）与 flow-v5 结构图（深浅双版）。
 

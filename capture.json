@@ -16,5 +16,46 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright; batch-R evidence is archived under 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:21:00.907Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-repair-order-qc-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/toolview-repair-order-qc-20261213/session.v4.jsonl",
+      "tool": "repair_order_qc",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/spec-dsh-repair-order-qc.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-r/scripts/capture-real-v3.mjs <token-url-file> toolview-repair-order-qc-20261213 repair_order_qc docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"repair_order_qc\"]",
+        "card_state_ok": "[data-tool=\"repair_order_qc\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"repair_order_qc\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"repair_order_qc\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"repair_order_qc\" and the absolute sample path",
+        "output section is the tool's real render() text, starting with \"# dsh-repair-order-qc 检查结果\"",
+        "output contains \"统计：错误 0 · 提示 2 · 参考 0\", \"## 差异明细\" and \"### warn（2 条）\"",
+        "output contains \"`RO-001` [第1行 · 字段 customerConcern] 第 1 行 customerConcern、workDone 都为空\"",
+        "output contains \"`RO-003` [字段 amount] 1 行的「amount」合计 360，与「total」560 相差 200\" and the motor-vehicle-repair-regulation citation",
+        "output contains \"规则集声明的全部检查项均已执行\" plus the disclaimer; zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "07bb84512ac2ac338f3a6413c12caa21deff3a25ec8ef5ccd4744cff33bad47a",
+      "image_bytes": 102895,
+      "alt": "dsh-repair-order-qc real tool-result card: the repair_order_qc call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real repair-settlement check report (totals: 0 errors · 2 warnings · 0 references; RO-001 row 1 has both customerConcern and workDone empty; RO-003 line amounts total 360 against total 560, a 200 difference)",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the repair_order_qc tool result from a fixture session built with the plugin's real output on samples/quickstart/input/RO-001-unsafe.json (2 warnings: RO-001 row 1 customerConcern/workDone empty; RO-003 line amounts total 360 versus total 560, a 200 difference, cited to articles 26/33 of the motor-vehicle repair regulation; 0 checks skipped). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png"
 }
