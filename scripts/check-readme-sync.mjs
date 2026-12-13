@@ -2,14 +2,14 @@
 // sections as the Simplified-Chinese source, state the published install
 // command, and contain every configuration-table key. Section headings may be
 // translated; `README.md` is the Simplified-Chinese source of truth and
-// `README.en.md` is the English edition. The former dashed translations were
+// `README-en.md` is the English edition. The former dashed translations were
 // retired with the dot-style migration, so they are no longer read here.
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README.md', 'README.en.md']
+const FILES = ['README.md', 'README-en.md']
 // The configuration section heading is localized in the source README.
 const CONFIG_HEADING = /^##\s+(?:Configuration|配置)\s*$/u
 const INSTALL_COMMAND = 'dsh plugin --profile <name> add dsh-repair-order-qc'
