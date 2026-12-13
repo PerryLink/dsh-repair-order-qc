@@ -7,7 +7,7 @@
 
 # dsh-repair-order-qc
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **核对一份机动车维修工单，逐条列出哪一行、哪一栏、差什么。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-repair-order-qc
 
 ## 它是什么
 
-![dsh-repair-order-qc 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-demo.gif)
+![dsh-repair-order-qc 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-repair-order-qc` 读取一份机动车维修工单——车辆表头加每个项目一行——核对这份工单自身的齐备与算术：客户反映与施工内容是否记录、项目名称栏是否填写、数量、单价与金额是否可解析、金额是否等于数量乘单价、明细金额合计是否等于结算总额、结算总额是否等于配件费加工时费减折扣、进厂日期是否不晚于出厂日期、工单号在工单内是否唯一、项目名称栏是否残留模板占位符。
 

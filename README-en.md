@@ -7,7 +7,7 @@
 
 # dsh-repair-order-qc
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Check one motor-vehicle repair work order and get back a line-by-line list of which row, which column, and what differs.**
 
@@ -123,9 +123,9 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market â†
 
 ### Examples
 
-![dsh-repair-order-qc: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-demo.gif)
+![dsh-repair-order-qc: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-repair-order-qc/main/docs/assets/dsh-repair-order-qc-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 **Detailed walkthrough** â€” tool `repair_order_qc`.
 
