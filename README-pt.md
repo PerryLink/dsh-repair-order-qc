@@ -6,7 +6,7 @@
 
 # dsh-repair-order-qc
 
-Versão atual `0.2.21`.
+Versão atual `0.2.22`.
 
 **Verifique uma ordem de reparo de veículos e receba uma lista linha a linha: qual linha, qual coluna e o que diverge.**
 

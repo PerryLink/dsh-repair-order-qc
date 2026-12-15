@@ -6,7 +6,7 @@
 
 # dsh-repair-order-qc
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Check one motor-vehicle repair work order and get back a line-by-line list of which row, which column, and what differs.**
 
