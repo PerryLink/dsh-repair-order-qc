@@ -17,7 +17,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-repair-order-qc?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-repair-order-qc)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-repair-order-qc/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-repair-order-qc/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-repair-order-qc
 
 ## What it is
 
-`dsh-repair-order-qc` reads one motor-vehicle repair work order — the vehicle header plus one row per item line — and checks that order's own completeness and arithmetic: whether the customer's report and the work performed are recorded, whether the item name column is filled, whether quantity, unit price and amount are parseable, whether amount equals quantity × unit price, whether the line amounts total the settlement figure, whether the settlement figure equals parts plus labour less discount, whether the receipt date does not fall after the delivery date, whether work-order numbers are unique within the order, and whether any template placeholder survives in the item name column.
+`dsh-repair-order-qc` reads one motor-vehicle repair work order — the vehicle header plus one row per item line — and checks that order's own completeness and arithmetic: whether the customer's report and the work performed are recorded, whether the item name column is filled, whether quantity, unit price and amount are parseable, whether amount equals quantity × unit price, whether the line amounts total the settlement figure, whether the settlement figure equals parts plus labour less discount, whether the receipt date does not fall after the delivery date, whether work-order numbers are unique within the same item, and whether any template placeholder survives in the item name column.
 
 It reads a file and returns a list: no network, no model call, no disk writes, so the same material can be checked again and again; swap the rule pack and you swap the rule set.
 
@@ -161,7 +161,7 @@ The rule pack never invents citations, so every finding names the clause it reli
 | The line amounts do not add up to the settlement figure written in the header of the material. | `RO-003` adds the `amount` column and compares that total with the settlement figure `total` stated in the material header, reporting how many rows it summed and how large the gap is. The tolerance is `0.01`. It only performs that addition; it does not judge whether the individual charges are reasonable. |
 | Our work orders carry no parts total and no labour total — can the plugin still tell me the settlement figure is wrong? | No, and it says so. `RO-004` checks parts plus labour less discount against the settlement figure and reports itself in `skipped` when the material carries no `partsTotal` and `laborTotal` totals, instead of assuming a composition. Its discount column means a reduction amount; a register that records a discount rate should disable the rule or use another check. |
 | The delivery date is earlier than the receipt date. | `RO-005` reports that row: it compares the receipt date with the delivery date and reports the row when receipt falls after delivery. The same day counts as not later, a date it cannot parse is reported on its own row rather than passed over in silence, and it does not judge whether the repair took a reasonable length of time. |
-| The same work-order number appears on two rows. | `RO-006` reports the repeated number, because it would double-count the fees and break the link between a work order and its archive; whitespace is ignored when comparing. One work order spread over several item lines is a legitimate shape — distinguish those rows in the item name column instead of repeating the number. The rule checks uniqueness only. |
+| The same work-order number appears on two rows for the same item. | `RO-006` compares the work-order number together with the item name, ignoring whitespace: one work order spread over several item lines for different items is a legitimate shape and is not reported, while the same work-order number repeated for the same item is reported because it would double-count the fees and break the link between a work order and its archive. The rule checks uniqueness only. |
 | The item name cell still reads a placeholder such as the full-width brackets or a "to be filled" marker. | `RO-007` reports the residual placeholder, because a work order with no real item cannot be settled. The `terms` list it looks for is the one in its own rule pack and can be adjusted to your template. It only checks whether those literal strings appear, not whether the wording is apt. |
 
 ### Material format
@@ -195,7 +195,7 @@ Column names are matched case-insensitively and ignoring spaces, underscores and
 | `RO-003` | the line amounts total the settlement figure | warn | direct |
 | `RO-004` | the total equals parts + labour − discount | warn | direct |
 | `RO-005` | the delivery date is not before the receipt date | warn | derived-from-principle |
-| `RO-006` | work-order numbers are unique within the order | warn | derived-from-principle |
+| `RO-006` | work-order numbers are unique within the same item | warn | derived-from-principle |
 | `RO-007` | the item name column holds no template placeholder | warn | derived-from-principle |
 
 ### The standards behind them
@@ -289,7 +289,7 @@ No. It applies no compliance finding, no liability finding, and no judgement abo
 <details>
 <summary>`RO-004` skipped, `RO-002` flagged a line I consider rounded, `RO-006` reported one work order twice — what now?</summary>
 
-All three are rule-scope questions, not faults. `RO-004` runs only when the header carries both `partsTotal` and `laborTotal`; without them it reports itself in `skipped` instead of assuming a composition. Its discount column is a reduction amount, so a register that records a rate should disable it. `RO-002` tolerates `0.01` by default — raise `tolerance` if your pricing rounds more coarsely. `RO-006` checks uniqueness only: one work order spread over several item lines is normal, and if your register shares the number across lines by design, disable the rule.
+All three are rule-scope questions, not faults. `RO-004` runs only when the header carries both `partsTotal` and `laborTotal`; without them it reports itself in `skipped` instead of assuming a composition. Its discount column is a reduction amount, so a register that records a rate should disable it. `RO-002` tolerates `0.01` by default — raise `tolerance` if your pricing rounds more coarsely. `RO-006` checks uniqueness of the work-order number together with the item name: one work order spread over several item lines for different items is normal and is not reported; only the same work-order number repeated for the same item is reported.
 
 </details>
 
@@ -321,7 +321,7 @@ The peer range covers the `0.1.x` and `0.2.x` lines. If your runtime sits outsid
 - **`RO-005`–`RO-007` have no verbatim clause.** Their basis is a principle, `kind` is `derived-from-principle`, and severity is capped at `warn`; `RO-005`'s "delivery not before receipt" is genuinely unstated in the regulation.
 - **The material shape is fixed.** It reads a "vehicle header + one row per item line" table; a work order in another shape yields no conclusion, and a missing value shows up as a missing-value difference rather than a guess.
 - **The discount column means a reduction amount.** A register that records a discount rate, or whose settlement is not "parts + labour − discount", should disable `RO-004` or use another check.
-- **`RO-006` reports a repeat when one work order spans several lines.** That is the intended behaviour of a uniqueness rule; if your register shares the number across lines by design, disable it.
+- **`RO-006` reports only a repeated work-order number for the same item.** One work order spanning several item lines is normal and is not reported.
 - **The development form needs a build.** In a source checkout `main` points at `lib/index.mjs`, so `pnpm run build` must run first; the published npm tarball ships `lib/` and works as installed.
 - **Time is wall-clock.** Every date computation is wall-clock arithmetic on the input strings, with no time-zone conversion; offsets in the input never participate in a comparison.
 - **A known false positive in the upstream static checker.** `check`'s `manifest-peers` compares against a hard-coded peer range that predates the 0.2 line, which disagrees with the runtime check performed at install time.
@@ -341,7 +341,7 @@ This plugin **does not interfere** with other plugins in the same profile:
 
 | Dimension | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`, measured to accept both `0.2.0-rc.2` and `0.2.1-rc.2`; `engines.dsh` declares `>=0.2.1-0 <0.3.0`, enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`, measured to accept both `0.2.0-rc.2` and `0.2.1-rc.2`; `engines.dsh` declares `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`, enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Both `native` and `ptc`; for a month of work orders use `ptc` |

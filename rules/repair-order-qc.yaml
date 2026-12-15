@@ -157,7 +157,7 @@ rules:
       日期无法解析时会单独报出，**不会静默跳过**。
 
   - id: RO-006
-    title: 工单号不应在台账内重复
+    title: 同一项目的工单号不应重复
     severity: warn
     basis:
       document: 《机动车维修管理规定》
@@ -170,13 +170,15 @@ rules:
         check:
           kind: unique
           field: orderNo
+          secondaryField: itemName
     note: >-
       ✅ **本条 excerpt 已于 2026-10-07 换为逐字引文**（见 rules/evidence/clause-verification-repair-regulation.md）。
       ⚠️ kind 仍为 derived-from-principle：第三十三条要求建立维修档案并电子化管理，未规定工单号不得重复。
       工单号唯一是"每张工单只被登记一次"的**前提条件**：
       重复会让费用合计被重复计算，也会让档案无法对应。
       本次未取得明文条号，故封顶 warn。比较时忽略空白字符。
-      注意：同一张工单分多行登记不同项目是正常的，此时应在项目名称栏区分而非重复工单号。
+      同一张工单分多行登记不同项目是正常情形，故本条按「工单号+项目名称」组合查重：
+      同一项目下同一工单号重复才报出。
 
   - id: RO-007
     title: 项目名称栏不应残留未替换的占位符
