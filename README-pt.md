@@ -161,7 +161,7 @@ O pacote de regras não inventa citações, então cada achado nomeia a cláusul
 | Os valores das linhas não batem com a cifra de liquidação escrita no cabeçalho do material. | `RO-003` soma a coluna `amount` e compara esse total com a cifra de liquidação `total` declarada no cabeçalho do material, informando quantas linhas somou e o tamanho da diferença. A tolerância é `0.01`. Só faz essa soma; não julga se as cobranças individuais são razoáveis. |
 | Nossas ordens não trazem total de peças nem total de mão de obra — ainda assim dá para saber que a cifra de liquidação está errada? | Não, e ele diz isso. `RO-004` verifica peças mais mão de obra menos desconto contra a cifra de liquidação e se informa em `skipped` quando o material não traz os totais `partsTotal` e `laborTotal`, em vez de supor uma composição. Sua coluna de desconto significa valor de abatimento; um registro que anote taxa de desconto deve desativar a regra ou usar outra verificação. |
 | A data de entrega é anterior à data de entrada. | `RO-005` aponta essa linha: compara a data de entrada com a de entrega e aponta a linha quando a entrada é posterior à entrega. O mesmo dia conta como não posterior, uma data que ele não consegue interpretar é informada na própria linha em vez de ser ignorada, e ele não julga se a reparação levou um tempo razoável. |
-| O mesmo número de ordem aparece em duas linhas. | `RO-006` aponta o número repetido, porque isso duplicaria as cobranças e quebraria o vínculo entre a ordem e seu arquivo; espaços são ignorados na comparação. Uma ordem distribuída em várias linhas de itens é uma forma legítima — diferencie essas linhas na coluna do nome do item em vez de repetir o número. A regra só verifica unicidade. |
+| O mesmo número de ordem aparece em duas linhas para o mesmo item. | `RO-006` compara o número da ordem juntamente com o nome do item e ignora espaços: uma ordem distribuída por várias linhas para itens diferentes é uma forma legítima e não é reportada; o mesmo número de ordem repetido para o mesmo item é reportado, porque duplicaria as cobranças e quebraria o vínculo entre a ordem e o seu arquivo. A regra só verifica unicidade. |
 | A célula do nome do item ainda diz um marcador de modelo (colchetes de largura total ou «a preencher»). | `RO-007` aponta o marcador residual, porque uma ordem sem item real não pode ser liquidada. A lista de `terms` que ele procura é a do próprio pacote de regras e pode ser ajustada ao seu modelo. Ele só verifica se essas cadeias literais aparecem, não se a redação é adequada. |
 
 ### Formato do material
@@ -195,7 +195,7 @@ Os nomes de coluna são comparados sem diferenciar maiúsculas de minúsculas e 
 | `RO-003` | a soma dos valores das linhas bate com a cifra de liquidação | warn | direct |
 | `RO-004` | o total é igual a peças + mão de obra − desconto | warn | direct |
 | `RO-005` | a data de entrega não é anterior à de entrada | warn | derived-from-principle |
-| `RO-006` | o número da ordem é único dentro da ordem | warn | derived-from-principle |
+| `RO-006` | o número da ordem é único dentro do mesmo item | warn | derived-from-principle |
 | `RO-007` | a coluna do nome do item não mantém marcadores de modelo | warn | derived-from-principle |
 
 ### As normas em que se apoia
@@ -289,7 +289,7 @@ Não. Ele não emite conclusão de conformidade, não atribui responsabilidade e
 <details>
 <summary>`RO-004` foi omitida, `RO-002` apontou uma linha que considero arredondada, `RO-006` informou duas vezes a mesma ordem — e agora?</summary>
 
-As três são questões de escopo da regra, não falhas. `RO-004` só roda se o cabeçalho trouxer `partsTotal` e `laborTotal`; sem eles ela se informa em `skipped` em vez de supor uma composição. Sua coluna de desconto é valor de abatimento, então um registro que anote taxa deve desativá-la. `RO-002` tolera `0.01` por padrão: aumente `tolerance` se seu preço arredonda mais grosso. `RO-006` verifica apenas unicidade: uma ordem distribuída em várias linhas de itens é normal, e se o seu registro compartilha o número entre linhas por projeto, desative a regra.
+As três são questões de escopo da regra, não falhas. `RO-004` só roda se o cabeçalho trouxer `partsTotal` e `laborTotal`; sem eles ela se informa em `skipped` em vez de supor uma composição. Sua coluna de desconto é valor de abatimento, então um registro que anote taxa deve desativá-la. `RO-002` tolera `0.01` por padrão: aumente `tolerance` se seu preço arredonda mais grosso. `RO-006` verifica a unicidade do número da ordem juntamente com o nome do item: uma ordem distribuída por várias linhas para itens diferentes é normal e não é reportada; só é reportado o mesmo número de ordem repetido para o mesmo item.
 
 </details>
 
@@ -321,7 +321,7 @@ A faixa de peers cobre as linhas `0.1.x` e `0.2.x`. Se o seu runtime ficar fora 
 - **`RO-005`–`RO-007` não têm cláusula literal.** Sua base é um princípio, `kind` é `derived-from-principle` e a gravidade fica limitada a `warn`; o «a entrega não é anterior à entrada» de `RO-005` realmente não está na norma.
 - **A forma do material é fixa.** Ele lê uma tabela «cabeçalho do veículo + uma linha por item»; uma ordem em outra forma não produz conclusão, e um valor ausente aparece como diferença de valor ausente em vez de suposição.
 - **A coluna de desconto significa valor de abatimento.** Um registro que anote taxa de desconto, ou cuja liquidação não seja «peças + mão de obra − desconto», deve desativar `RO-004` ou usar outra verificação.
-- **`RO-006` informa repetição quando uma ordem abrange várias linhas.** É o comportamento previsto de uma regra de unicidade; se o seu registro compartilha o número entre linhas por projeto, desative-a.
+- **`RO-006` só informa de um número de ordem repetido para o mesmo item.** Uma ordem que abrange várias linhas de itens diferentes é normal e não é reportada.
 - **A forma de desenvolvimento exige build.** Num checkout do código o `main` aponta para `lib/index.mjs`, então `pnpm run build` precisa rodar antes; o tarball publicado do npm traz `lib/` e funciona como instalado.
 - **O tempo é de relógio de parede.** Todo cálculo de datas é aritmética de relógio de parede sobre as strings de entrada, sem conversão de fuso horário; deslocamentos na entrada nunca participam de uma comparação.
 - **Falso positivo conhecido do verificador estático upstream.** O `manifest-peers` do `check` compara com uma faixa de peers codificada anterior à linha 0.2, que não concorda com a validação do runtime na instalação.

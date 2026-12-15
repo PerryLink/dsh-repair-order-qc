@@ -161,7 +161,7 @@ El paquete de reglas no inventa citas, así que cada hallazgo nombra la cláusul
 | Los importes de las líneas no cuadran con la cifra de liquidación escrita en la cabecera del material. | `RO-003` suma la columna `amount` y compara ese total con la cifra de liquidación `total` que declara la cabecera del material, e informa de cuántas filas sumó y de la magnitud de la diferencia. La tolerancia es `0.01`. Solo hace esa suma; no juzga si los cargos individuales son razonables. |
 | Nuestras órdenes no traen total de piezas ni total de mano de obra, ¿aun así puede decirme que la cifra de liquidación está mal? | No, y lo dice. `RO-004` comprueba piezas más mano de obra menos descuento contra la cifra de liquidación y se informa a sí misma en `skipped` cuando el material no trae los totales `partsTotal` y `laborTotal`, en lugar de suponer una composición. Su columna de descuento significa un importe de reducción; un registro que anote una tasa de descuento debería desactivar la regla o usar otra comprobación. |
 | La fecha de entrega es anterior a la fecha de recepción. | `RO-005` señala esa fila: compara la fecha de recepción con la fecha de entrega y señala la fila cuando la recepción es posterior a la entrega. El mismo día cuenta como no posterior, una fecha que no puede analizar se informa en su propia fila en lugar de pasarse por alto, y no juzga si la reparación duró un tiempo razonable. |
-| El mismo número de orden aparece en dos filas. | `RO-006` señala el número repetido, porque duplicaría las tarifas y rompería el vínculo entre una orden y su archivo; al comparar se ignoran los espacios. Una orden repartida en varias líneas de trabajo es una forma legítima: distinga esas filas en la columna del nombre del trabajo en lugar de repetir el número. La regla solo comprueba la unicidad. |
+| El mismo número de orden aparece en dos filas para el mismo elemento. | `RO-006` compara el número de orden junto con el nombre del elemento e ignora los espacios: una orden repartida en varias líneas para elementos distintos es una forma legítima y no se informa; se informa cuando el mismo número de orden se repite para el mismo elemento, porque duplicaría las tarifas y rompería el vínculo entre una orden y su archivo. La regla solo comprueba la unicidad. |
 | La celda del nombre del trabajo aún dice un marcador de plantilla (corchetes de ancho completo o «a rellenar»). | `RO-007` señala la marca de plantilla que queda, porque una orden sin un trabajo real no se puede liquidar. La lista de `terms` que busca es la de su propio paquete de reglas y puede ajustarse a su plantilla. Solo comprueba si esas cadenas literales aparecen, no si la redacción es adecuada. |
 
 ### Formato del material
@@ -195,7 +195,7 @@ Los nombres de columna se comparan sin distinguir mayúsculas y minúsculas y ig
 | `RO-003` | la suma de los importes de las líneas cuadra con la cifra de liquidación | warn | direct |
 | `RO-004` | el total es igual a piezas + mano de obra − descuento | warn | direct |
 | `RO-005` | la fecha de entrega no es anterior a la de recepción | warn | derived-from-principle |
-| `RO-006` | el número de orden es único dentro de la orden | warn | derived-from-principle |
+| `RO-006` | el número de orden es único dentro del mismo elemento | warn | derived-from-principle |
 | `RO-007` | la columna del nombre del trabajo no conserva marcadores de plantilla | warn | derived-from-principle |
 
 ### Las normas en que se apoya
@@ -289,7 +289,7 @@ No. No emite conclusión de cumplimiento, no atribuye responsabilidad y no juzga
 <details>
 <summary>`RO-004` se omitió, `RO-002` señaló una línea que considero redondeada, `RO-006` informó dos veces de la misma orden — ¿qué hago?</summary>
 
-Las tres son cuestiones de alcance de la regla, no fallos. `RO-004` solo se ejecuta si la cabecera trae `partsTotal` y `laborTotal`; sin ellos se informa en `skipped` en lugar de suponer una composición. Su columna de descuento es un importe de reducción, así que un registro que anote una tasa debería desactivarla. `RO-002` tolera `0.01` por defecto: suba `tolerance` si su tarificación redondea más grueso. `RO-006` solo comprueba unicidad: una orden repartida en varias líneas de trabajo es normal, y si su registro comparte el número entre líneas por diseño, desactive la regla.
+Las tres son cuestiones de alcance de la regla, no fallos. `RO-004` solo se ejecuta si la cabecera trae `partsTotal` y `laborTotal`; sin ellos se informa en `skipped` en lugar de suponer una composición. Su columna de descuento es un importe de reducción, así que un registro que anote una tasa debería desactivarla. `RO-002` tolera `0.01` por defecto: suba `tolerance` si su tarificación redondea más grueso. `RO-006` comprueba la unicidad del número de orden junto con el nombre del elemento: una orden repartida en varias líneas para elementos distintos es normal y no se informa; solo se informa el mismo número de orden repetido para el mismo elemento.
 
 </details>
 
@@ -321,7 +321,7 @@ El rango de peers cubre las líneas `0.1.x` y `0.2.x`. Si su runtime queda fuera
 - **`RO-005`–`RO-007` no tienen cláusula literal.** Su base es un principio, `kind` es `derived-from-principle` y la gravedad queda limitada a `warn`; el «la entrega no es anterior a la recepción» de `RO-005` no está literalmente en la norma.
 - **La forma del material es fija.** Lee una tabla «cabecera del vehículo + una fila por línea de trabajo»; una orden con otra forma no produce conclusión, y un valor ausente aparece como diferencia de valor ausente en lugar de una suposición.
 - **La columna de descuento significa un importe de reducción.** Un registro que anote una tasa de descuento, o cuya liquidación no sea «piezas + mano de obra − descuento», debería desactivar `RO-004` o usar otra comprobación.
-- **`RO-006` informa de una repetición cuando una orden abarca varias líneas.** Es el comportamiento previsto de una regla de unicidad; si su registro comparte el número entre líneas por diseño, desactívela.
+- **`RO-006` solo informa de un número de orden repetido para el mismo elemento.** Una orden que abarca varias líneas de elementos distintos es normal y no se informa.
 - **La forma de desarrollo exige compilar.** En un checkout del código `main` apunta a `lib/index.mjs`, así que antes debe ejecutarse `pnpm run build`; el tarball publicado de npm trae `lib/` y funciona tal cual.
 - **El tiempo es de reloj de pared.** Todo cálculo de fechas es aritmética de reloj de pared sobre las cadenas de entrada, sin conversión de zona horaria; los desfases de la entrada nunca participan en una comparación.
 - **Un falso positivo conocido del verificador estático upstream.** El `manifest-peers` de `check` compara con un rango de peers codificado anterior a la línea 0.2, que no concuerda con la validación del runtime en la instalación.
