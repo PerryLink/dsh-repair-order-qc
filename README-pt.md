@@ -6,13 +6,13 @@
 
 # dsh-repair-order-qc
 
-Versão atual `0.2.22`.
+Versão atual `0.2.23`.
 
 **Verifique uma ordem de reparo de veículos e receba uma lista linha a linha: qual linha, qual coluna e o que diverge.**
 
 Um verificador do DeepSeek Harness para a recepção da oficina e o faturamento: o pacote de regras é dado, cada uma das sete regras carrega sua citação, e ele apenas lista diferenças — nunca julga.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
