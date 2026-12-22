@@ -1,6 +1,6 @@
 {
   "name": "dsh-repair-order-qc",
-  "version": "0.2.25",
+  "version": "0.2.26",
   "description": "DeepSeek Harness 机动车维修工单离线核对插件，依据《机动车维修管理规定》校验明细乘积、合计总额、进出厂日期与工单唯一性",
   "type": "module",
   "main": "lib/index.mjs",
