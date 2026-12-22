@@ -1,7 +1,7 @@
 {
   "name": "dsh-repair-order-qc",
   "version": "0.2.25",
-  "description": "维修工单结算核对（按项目金额、配件工时合计与结算总额核对算术自洽，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 机动车维修工单离线核对插件，依据《机动车维修管理规定》校验明细乘积、合计总额、进出厂日期与工单唯一性",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-repair-order-qc-tool-card-2026-12-13.png",
     "samples",
@@ -63,11 +64,12 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
     "cordis",
-    "repair",
-    "order"
+    "repair-order",
+    "automotive-maintenance",
+    "settlement-qc",
+    "offline"
   ],
   "author": {
     "name": "PerryLink"
