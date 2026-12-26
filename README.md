@@ -28,6 +28,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线�
 dsh plugin --profile <name> add dsh-repair-order-qc
 ```
 
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/RO-001-unsafe.json`，零准备直接可测)*
+
+
 2. 在对话中试跑自带样例（`samples/quickstart/input/RO-001-unsafe.json`），或在仓库根目录执行本地脚本：
 
 ```bash
@@ -35,6 +42,8 @@ node samples/quickstart/run.mjs
 ```
 
 样例核对预期输出 `repair_order_qc: 2 issue(s) — error 0, warn 2, info 0` 与 `skipped: 0`。
+
+**首跑对话示例**：*「用 `repair_order_qc` 核验 `samples/quickstart/input/RO-001-unsafe.json`，检查维修明细算术、结算总额勾稽与进出厂日期顺序。」*
 
 ![快速上手运行结果截图](docs/assets/quickstart.png)
 
